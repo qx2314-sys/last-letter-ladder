@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-Letter Ladder — climb the word chain</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">🪜 LAST-LETTER LADDER</div>
+    <div id="topstats">
+      <span class="stat">SCORE <b id="score">0</b></span>
+      <span class="stat">BEST <b id="best">0</b></span>
+      <span class="stat">LIVES <b id="lives">♥♥♥</b></span>
+    </div>
+  </header>
+
+  <main id="board">
+    <section id="ladder-panel" aria-label="The ladder">
+      <h2>THE LADDER</h2>
+      <div id="ladder-rail"></div>
+      <ol id="ladder"></ol>
+      <p id="ladder-foot">Each word must start with the last letter of the one below it — and be longer.</p>
+    </section>
+
+    <section id="play-panel" aria-label="Play">
+      <div id="mode-badge">CLASSIC CLIMB</div>
+      <div id="requirement">
+        <div id="big-letter" title="Your word must start with this letter">?</div>
+        <div id="requirement-text">
+          <div id="req-line-1">Your word starts with <b id="req-letter">?</b></div>
+          <div id="req-line-2">and needs <b id="req-length">?</b>+ letters</div>
+          <div id="req-sub">Longer than the last word — the ladder only climbs.</div>
+        </div>
+      </div>
+
+      <div id="twists">
+        <div id="cursed-badge" class="twist hidden">☠ CURSED LETTER <b id="cursed-letter"></b> — your word must NOT hold it</div>
+        <div id="golden-badge" class="twist">★ GOLDEN LETTER <b id="golden-letter"></b> — use it for +25</div>
+      </div>
+
+      <div id="timer-wrap"><div id="timer-bar"></div><span id="timer-text">20.0s</span></div>
+
+      <div id="typed-tiles" aria-label="Your word so far"></div>
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" maxlength="14" placeholder="TYPE YOUR WORD…" aria-label="Type your word">
+      <div id="input-hint">Type a word, press <b>Enter</b> to climb · <b>Esc</b> clears</div>
+
+      <p id="feedback" role="status">Type a word and press Enter.</p>
+
+      <div id="actions">
+        <button id="btn-new" class="btn primary">↻ NEW GAME</button>
+        <button id="btn-daily" class="btn">📅 DAILY</button>
+        <button id="btn-how" class="btn">? HOW TO PLAY</button>
+        <button id="btn-quit" class="btn danger">✕ GIVE UP</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="title-screen" class="overlay">
+    <div class="overlay-card">
+      <div id="title-badge">A WORD GAME PEOPLE WANT TO PLAY</div>
+      <h1>LAST-LETTER<br>LADDER</h1>
+      <p id="tagline">Climb the word chain. Every word starts with the last letter of the one before it — <b>and must be longer</b>. How high can you climb before the ladder runs out of words?</p>
+      <div id="daily-line" class="hidden">📅 <b>DAILY CHALLENGE — <span id="daily-date"></span></b> · today's start word is <b id="daily-start"></b> · same start word for everyone today</div>
+      <div id="howto">
+        <h3>HOW TO PLAY</h3>
+        <ol>
+          <li><b>Start word given</b> — e.g. ORANGE. Your first word starts with its last letter, <b>E</b>.</li>
+          <li><b>Longer every time</b> — each new word must be LONGER than the last. 6 → 8 → 9 → 10…</li>
+          <li><b>Real words only</b> — the dictionary decides. No repeats.</li>
+          <li><b>Beat the clock</b> — 20 seconds a turn; a good climb adds +3s. Wrong word or timeout costs a life. Three lives.</li>
+          <li><b>Watch the twists</b> — every 3rd rung a <span class="red">CURSED LETTER</span> appears (your word must not hold it); every rung has a <span class="gold">GOLDEN LETTER</span> worth +25.</li>
+          <li><b>The summit</b> — when no word can continue the chain, you reach the summit: +200 and the climb is complete.</li>
+        </ol>
+        <p id="howto-example">ORANGE → <b>ELEPHANT</b> → <b>TELESCOPE</b> → <b>EXPERIENCE</b> → <b>ELECTRICITY</b> → …</p>
+      </div>
+      <div class="overlay-actions">
+        <button id="btn-play" class="btn primary big">▶ PLAY</button>
+        <button id="btn-play-daily" class="btn big">📅 DAILY CHALLENGE</button>
+        <button id="btn-close-how" class="btn big hidden">✕ CLOSE — BACK TO GAME</button>
+      </div>
+      <p id="title-best">BEST SCORE <b id="title-best-score">0</b> · BEST CHAIN <b id="title-best-chain">0</b> WORDS</p>
+      <p id="title-foot">No install · No network · Your best climb is saved on this device</p>
+    </div>
+  </div>
+
+  <div id="over-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <div id="over-badge">THE LADDER ENDS</div>
+      <h1 id="over-title">THE LADDER ENDS</h1>
+      <p id="over-line">Three wrong turns, and the climb is over.</p>
+      <div id="over-stats">
+        <div class="over-stat">FINAL SCORE<b id="over-score">0</b></div>
+        <div class="over-stat">RUNGS CLIMBED<b id="over-rungs">0</b></div>
+        <div class="over-stat">LONGEST WORD<b id="over-longest">—</b></div>
+      </div>
+      <p id="over-newbest" class="hidden">🏆 NEW BEST SCORE!</p>
+      <div id="over-chain"></div>
+      <div class="overlay-actions">
+        <button id="btn-again" class="btn primary big">↻ CLIMB AGAIN</button>
+        <button id="btn-title" class="btn big">TITLE SCREEN</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
